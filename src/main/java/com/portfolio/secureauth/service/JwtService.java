@@ -1,5 +1,6 @@
 package com.portfolio.secureauth.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -12,6 +13,7 @@ import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.List;
 
 
 @Service
@@ -28,11 +30,26 @@ public class JwtService {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(user.getUsername())
-                .claim("user", user.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
+                .claim("roles", user.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plus(accessTtlMinutes, ChronoUnit.MINUTES)))
                 .signWith(key)
                 .compact();
     }
     public long getAccessTtlSeconds(){return accessTtlMinutes*60;}
+
+    public Claims parse(String token) {
+        return Jwts.parser().verifyWith(key).build()
+                .parseSignedClaims(token).getPayload();   // throws JwtException if bad/expired
+    }
+    public String generateServiceToken(String clientId, List<String> scopes) {
+        Instant now = Instant.now();
+        return Jwts.builder()
+                .subject(clientId)
+                .claim("roles", List.of("ROLE_SERVICE"))
+                .claim("scope", scopes)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plus(accessTtlMinutes, ChronoUnit.MINUTES)))
+                .signWith(key).compact();
+    }
 }
