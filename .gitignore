@@ -1,0 +1,11 @@
+.gradle/
+build/
+target/
+.idea/
+*.iml
+
+# eclipse files
+.settings
+.project
+.classpath
+.springBeans

@@ -19,7 +19,7 @@ A standalone authentication and authorization service built with Spring Boot and
 
 | Area | Choice |
 |---|---|
-| Language / build | Java 17+, Maven |
+| Language / build | Java 21+, Gradle |
 | Framework | Spring Boot 4.x, Spring Security, Spring Data JPA |
 | Database | PostgreSQL 17 (Docker via Colima) |
 | Tokens | JJWT 0.12.x (HS256) |
@@ -42,7 +42,7 @@ Key rule: an invalid or missing token leaves the request anonymous; the authoriz
 ### Prerequisites
 
 - Java 17+
-- Maven (or the included `./mvnw`)
+- Gradle 9+ (or the included `./gradlew`)
 - Docker runtime (Colima or Docker Desktop)
 
 ### 1. Start PostgreSQL
@@ -76,7 +76,7 @@ Never commit real secrets. If you run from an IDE, set these in the run configur
 ### 3. Run
 
 ```bash
-./mvnw spring-boot:run
+./gradlew bootRun
 ```
 
 The app starts on `http://localhost:8080`. Tables are created automatically on first run (`ddl-auto=update`, dev only).
